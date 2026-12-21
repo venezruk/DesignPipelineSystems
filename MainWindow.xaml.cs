@@ -18,6 +18,14 @@ namespace DesignPipelineSystems
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
+
+            NavView.Loaded += (sender, args) =>
+            {
+                if (NavView.SettingsItem is NavigationViewItem settingsItem)
+                {
+                    settingsItem.Content = "Настройки";
+                }
+            };
         }
 
         private void TitleBar_PaneToggleRequested(TitleBar sender, object args)

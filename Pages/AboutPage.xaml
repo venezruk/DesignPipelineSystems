@@ -8,12 +8,87 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
+    <Grid Padding="24,16,24,10" RowSpacing="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="About" />
-        <TextBlock Grid.Row="1" Text="This is the About page" />
+        
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="О программном комплексе" />
+        <TextBlock Grid.Row="1" 
+                   Text="Программный комплекс разработан в рамках выпускной квалификационной работы на тему &quot;Программный комплекс для проектирования трубопроводных систем экстракционных каскадов по разделению редкоземельных металлов&quot;."
+                   TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="2" 
+                   Text="Разработка выполнена в рамках договора на выполнение НИР от 28.05.2025 № 30(369)25 между АО «Группа компаний «Русредмет» (Санкт-Петербург) и СПбГТИ(ТУ) на базе Лаборатории мирового уровня «Энергоресурсоэффективные комбинированные технологии переработки отходов 3–5 классов опасности»."
+                   TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="3"
+                   TextWrapping="Wrap">
+                   <Run Text="Актуальность разработки обсуловлена: "
+                        FontWeight="SemiBold"/>
+                   <LineBreak />
+                   <Run Text="  • высокой конструктивной сложностью объекта проектирования, определяющейся многоступенчатостью и разветвленностью трубопроводной системы"/>
+                   <LineBreak />
+                   <Run Text="  • импортозамещением инженерного программного обеспечения"/>
+                   <LineBreak />
+                   <Run Text="  • сокращением сроков проектирования, снижением экономических затрат при проектировании"/>
+        </TextBlock>
+
+        <TextBlock Grid.Row="4"
+                   TextWrapping="Wrap">
+                   <Run Text="Постановка задачи проектирования:"
+                        FontWeight="SemiBold"/>
+                   <LineBreak />
+                   <Run Text="Для выбранного экстракционного каскада и заданных входных параметров процесса разделения редкоземельных металлов выполнить подбор трубопроводной системы. При варьировании параметров трубопроводной системы найти такие значения параметров, при которых обеспечивается выполнение следующих условий:"/>
+                   <LineBreak />
+                   <Run Text="  1) производительность не ниже заданной: EF ≥ EFmin"/>
+                   <LineBreak />
+                   <Run Text="  2) энергопотребление не выше заданного: ES ≤ ESmax"/>
+        </TextBlock>
+
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="О проекте"
+                   Grid.Row="5"/>
+
+        <TextBlock  Grid.Row="6"
+                    TextWrapping="Wrap">
+                    <Run Text="Версия сборки:"/>
+                    <Run Text=" 0.1 (сборка от 22.12.2026) " FontWeight="SemiBold" />
+        </TextBlock>
+
+        <StackPanel Orientation="Horizontal"
+                    Grid.Row="7">
+            <TextBlock Text="Репозиторий:"/>
+            <HyperlinkButton Content=" https://github.com/venezruk/DesignPipelineSystems" 
+                             NavigateUri="https://github.com/venezruk/DesignPipelineSystems"
+                             Padding="0"
+                             FontWeight="SemiBold"/>  
+        </StackPanel>
+
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Разработчик"
+                   Grid.Row="8"/>
+        <TextBlock  Grid.Row="9"
+                    TextWrapping="Wrap">
+                    <Run Text="Разработчик: студент 434 группы СПбГТИ(ТУ) " />
+                    <Run Text="Курзенев Андрей Сергеевич" FontWeight="SemiBold" />
+        </TextBlock>
+        <TextBlock  Grid.Row="10"
+                    TextWrapping="Wrap">
+                   <Run Text="Научный руководитель: доцент, кандидат технических наук " />
+                   <Run Text="Фураев Дмитрий Николаевич" FontWeight="SemiBold" />
+        </TextBlock>
+        <TextBlock  Grid.Row="11"
+            TextWrapping="Wrap">
+           <Run Text="Индустриальный партнер: " />
+           <Run Text="АО &quot;Группа компаний &quot;Русредмет&quot;" FontWeight="SemiBold" />
+        </TextBlock>
     </Grid>
 </Page>
