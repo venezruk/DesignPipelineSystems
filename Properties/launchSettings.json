@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "DesignPipelineSystems (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "DesignPipelineSystems (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
