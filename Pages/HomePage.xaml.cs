@@ -1,15 +1,31 @@
+using DesignPipelineSystems.Models;
+using DesignPipelineSystems.Services;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+namespace DesignPipelineSystems.Pages;
 
-namespace DesignPipelineSystems.Pages
+public sealed partial class HomePage : Page
 {
-    public sealed partial class HomePage : Page
+    public HomePage()
     {
-        public HomePage()
+        InitializeComponent();
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        User? user = e.Parameter as User ?? AppServices.Auth.CurrentUser;
+
+        if (user is null)
         {
-            InitializeComponent();
+            GreetingText.Text = "Пользователь не авторизован";
+            return;
         }
+
+        GreetingText.Text = $"Здравствуйте, {user.DisplayName}!";
+        UserInfoText.Text = $"Логин: {user.Login}";
+        RoleInfoText.Text = $"Должность: {user.Position}";
     }
 }

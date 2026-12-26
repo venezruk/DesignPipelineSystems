@@ -8,12 +8,26 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
+    <Grid Padding="24,16,24,16" RowSpacing="16">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Home" />
-        <TextBlock Grid.Row="1" Text="This is the Home page" />
+
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Домашняя страница" />
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <TextBlock x:Name="GreetingText" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock x:Name="UserInfoText" />
+            <TextBlock x:Name="RoleInfoText" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="8">
+            <TextBlock Text="Краткая информация о программном комплексе" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="Программный комплекс предназначен для проектирования цифровых информационных моделей трубопроводных систем экстракционных каскадов по разделению редкоземельных металлов." />
+        </StackPanel>
     </Grid>
 </Page>

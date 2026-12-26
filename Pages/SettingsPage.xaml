@@ -8,12 +8,31 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
+    <Grid Padding="24,16,24,16" RowSpacing="16">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+
         <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Настройки" />
-        <TextBlock Grid.Row="1" Text="This is the Settings page" />
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <TextBlock x:Name="UserSettingsText" FontWeight="SemiBold" />
+            <TextBlock x:Name="PositionSettingsText" />
+            <TextBlock x:Name="RoleSettingsText" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="8">
+            <TextBlock Text="Параметры интерфейса (заглушка)" FontWeight="SemiBold" />
+            <CheckBox x:Name="ShowHintsCheckBox" Content="Показывать подсказки при работе" IsChecked="True" />
+            <CheckBox x:Name="AutoSaveCheckBox" Content="Автосохранение введённых данных" IsChecked="True" />
+        </StackPanel>
+
+        <Button Grid.Row="3" Content="Сохранить настройки (заглушка)" Click="Save_Click" />
+
+        <TextBlock Grid.Row="4" x:Name="StatusText" VerticalAlignment="Bottom" />
     </Grid>
 </Page>

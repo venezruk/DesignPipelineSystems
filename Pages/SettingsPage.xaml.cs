@@ -1,18 +1,34 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
+using DesignPipelineSystems.Models;
+using DesignPipelineSystems.Services;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+namespace DesignPipelineSystems.Pages;
 
-namespace DesignPipelineSystems.Pages
+public sealed partial class SettingsPage : Page
 {
-    public sealed partial class SettingsPage : Page
+    public SettingsPage()
     {
-        public SettingsPage()
+        InitializeComponent();
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+
+        User? user = e.Parameter as User ?? AppServices.Auth.CurrentUser;
+
+        if (user is not null)
         {
-            InitializeComponent();
+            UserSettingsText.Text = $"Пользователь: {user.DisplayName} ({user.Login})";
+            PositionSettingsText.Text = $"Должность: {user.Position}";
+            RoleSettingsText.Text = $"Роль: {user.Role}";
         }
+    }
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        StatusText.Text = $"Настройки сохранены (заглушка). Подсказки: {ShowHintsCheckBox.IsChecked}, автосохранение: {AutoSaveCheckBox.IsChecked}";
     }
 }
