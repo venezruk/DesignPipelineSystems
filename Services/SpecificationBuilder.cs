@@ -16,11 +16,21 @@ public sealed class SpecificationBuilder
             else if (c.Type == "Насос") qty = Math.Max(1, dat.BaseCount);
             else if (c.Type == "Клапан") qty = Math.Max(1, dat.FormCount);
 
+            string characteristics;
+            if (c.Type == "Насос")
+            {
+                characteristics = $"Тип: {c.Type}; Мощность: {c.PowerW} Вт; КПД: {c.Efficiency}; Материал: {c.Material}";
+            }
+            else
+            {
+                characteristics = $"Тип: {c.Type}; Диаметр: {c.Diameter} мм; Материал: {c.Material}";
+            }
+
             items.Add(new SpecificationItem
             {
                 Name = c.Name,
                 Quantity = qty,
-                Characteristics = $"Тип: {c.Type}; Диаметр: {c.Diameter} мм; Материал: {c.Material}"
+                Characteristics = characteristics
             });
         }
 

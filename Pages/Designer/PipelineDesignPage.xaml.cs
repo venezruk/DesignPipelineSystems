@@ -11,28 +11,23 @@ public sealed partial class PipelineDesignPage : Page
 {
     private DatFileParser.ParsedDat? _parsedDat;
     private List<SpecificationItem> _specItems = new();
+    private double _efMin;
+    private double _esMax;
 
     public PipelineDesignPage()
     {
         InitializeComponent();
-        SystemCombo.ItemsSource = AppServices.Systems.GetAll();
-        SystemCombo.DisplayMemberPath = "Name";
     }
 
     private void CreateTask_Click(object sender, RoutedEventArgs e)
     {
-        if (SystemCombo.SelectedItem is not PipelineSystem system)
-        {
-            StatusText.Text = "Выберите трубопроводную систему";
-            return;
-        }
-        if (!double.TryParse(EfMinBox.Text, out var efMin) || !double.TryParse(EsMaxBox.Text, out var esMax))
+        if (!double.TryParse(EfMinBox.Text, out _efMin) || !double.TryParse(EsMaxBox.Text, out _esMax))
         {
             StatusText.Text = "Введите числовые значения EFmin и ESmax";
             return;
         }
 
-        StatusText.Text = $"ТЗ сформировано: {system.Name}, EF ≥ {efMin}, ES ≤ {esMax}";
+        StatusText.Text = $"ТЗ сформировано: EF ≥ {_efMin} мл/ч, ES ≤ {_esMax} Вт·ч";
     }
 
     private async void PickDat_Click(object sender, RoutedEventArgs e)
@@ -86,5 +81,83 @@ public sealed partial class PipelineDesignPage : Page
 
         AppServices.Excel.ExportSpecification(file.Path, _specItems);
         DatInfoText.Text = $"Экспортировано в {file.Path}";
+    }
+
+    private void RunVerification_Click(object sender, RoutedEventArgs e)
+    {
+        if (!TryBuildInput(out var input)) return;
+
+        var result = AppServices.Verification.Calculate(input, logSteps: false);
+
+        VerificationResultText.Text =
+            $"Производительность: {result.RequiredEfficiency:F2} мл/ч (требуется ≥ {result.MinEfficiency})\n" +
+            $"Энергопотребление: {result.RequiredPower:F2} Вт·ч (требуется ≤ {result.MaxPower})\n" +
+            $"Результат: {(result.IsValid ? "соответствует ТЗ" : "не соответствует ТЗ")}";
+    }
+
+    private void WatchSteps_Click(object sender, RoutedEventArgs e)
+    {
+        if (!TryBuildInput(out var input)) return;
+
+        var result = AppServices.Verification.Calculate(input, logSteps: true);
+
+        var dialog = new ContentDialog
+        {
+            Title = "Шаги поверочного расчёта",
+            Content = new ScrollViewer
+            {
+                Content = new TextBlock
+                {
+                    Text = result.Log,
+                    TextWrapping = TextWrapping.Wrap,
+                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Consolas"),
+                    FontSize = 12
+                }
+            },
+            CloseButtonText = "Закрыть",
+            XamlRoot = XamlRoot
+        };
+        _ = dialog.ShowAsync();
+    }
+
+    private bool TryBuildInput(out VerificationCalculatorService.CalculationInput input)
+    {
+        input = new();
+
+        if (_parsedDat is null)
+        {
+            VerificationResultText.Text = "Сначала загрузите файл .dat";
+            return false;
+        }
+        if (_specItems.Count == 0)
+        {
+            VerificationResultText.Text = "Сначала сформируйте спецификацию";
+            return false;
+        }
+        if (_efMin <= 0 || _esMax <= 0)
+        {
+            VerificationResultText.Text = "Сначала сформируйте ТЗ (EFmin и ESmax)";
+            return false;
+        }
+        if (!double.TryParse(OperationTimeBox.Text, out var operationTime) || operationTime <= 0)
+        {
+            VerificationResultText.Text = "Некорректное время работы";
+            return false;
+        }
+
+        var components = AppServices.Components.GetAll();
+        var parsedSpec = AppServices.SpecParser.Parse(_specItems, components);
+
+        input = new VerificationCalculatorService.CalculationInput
+        {
+            MinEff = _efMin,
+            MaxPower = _esMax,
+            OperationTimeH = operationTime,
+            TotalSteps = _parsedDat.ApparatusCount > 0 ? _parsedDat.ApparatusCount : 1,
+            ProductFlowMlh = 60,
+            OrganicFlowMlh = 420,
+            SpecItems = parsedSpec
+        };
+        return true;
     }
 }

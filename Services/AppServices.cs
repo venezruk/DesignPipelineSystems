@@ -14,4 +14,8 @@ public static class AppServices
     public static DatFileParser DatParser { get; } = new DatFileParser();
     public static SpecificationBuilder SpecBuilder { get; } = new SpecificationBuilder();
     public static ExcelExporter Excel { get; } = new ExcelExporter();
+
+    public static SpecificationParser SpecParser { get; } = new SpecificationParser();
+
+    public static VerificationCalculatorService Verification { get; } = new VerificationCalculatorService();
 }
