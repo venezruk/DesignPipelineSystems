@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="DesignPipelineSystems.Pages.Admin.DesignResultsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Padding="24,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Спроектированные ЦИМ-2"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="NameBox" PlaceholderText="Название" Width="200"/>
+            <TextBox x:Name="EfBox" PlaceholderText="EF" Width="100"/>
+            <TextBox x:Name="EsBox" PlaceholderText="ES" Width="100"/>
+            <TextBox x:Name="SpecBox" PlaceholderText="Спецификация" Width="300"/>
+            <CheckBox x:Name="ValidBox" Content="Валидна"/>
+            <Button Content="Добавить" Click="Add_Click"/>
+            <Button Content="Изменить" Click="Update_Click"/>
+            <Button Content="Удалить" Click="Delete_Click"/>
+        </StackPanel>
+
+        <ListView Grid.Row="2" x:Name="List" SelectionChanged="List_SelectionChanged">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="{Binding Name}" Width="220"/>
+                        <TextBlock Text="{Binding EF}" Width="80"/>
+                        <TextBlock Text="{Binding ES}" Width="80"/>
+                        <TextBlock Text="{Binding Specification}" Width="300"/>
+                        <CheckBox IsChecked="{Binding IsValid}" IsEnabled="False"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText"/>
+    </Grid>
+</Page>

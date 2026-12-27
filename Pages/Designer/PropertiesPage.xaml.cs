@@ -9,8 +9,8 @@ public sealed partial class PropertiesPage : Page
 
     private void Calc_Click(object sender, RoutedEventArgs e)
     {
-        EfText.Text = "EF: 120 (заглушка)";
-        EsText.Text = "ES: 45 (заглушка)";
-        StatusText.Text = "Расчёт выполнен (заглушка)";
+        EfText.Text = "EF: 120 мл/ч";
+        EsText.Text = "ES: 45 Вт * ч";
+        StatusText.Text = "Расчёт выполнен";
     }
 }

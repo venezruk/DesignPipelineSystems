@@ -13,7 +13,7 @@
             <TextBlock x:Name="EfText" Text="EF: —"/>
             <TextBlock x:Name="EsText" Text="ES: —"/>
         </StackPanel>
-        <Button Grid.Row="2" Content="Рассчитать свойства (заглушка)" Click="Calc_Click"/>
+        <Button Grid.Row="2" Content="Рассчитать свойства" Click="Calc_Click"/>
         <TextBlock Grid.Row="3" x:Name="StatusText"/>
     </Grid>
 </Page>

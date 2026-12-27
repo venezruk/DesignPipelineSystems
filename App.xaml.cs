@@ -5,6 +5,7 @@ namespace DesignPipelineSystems;
 
 public partial class App : Application
 {
+    public static Window? MainWindowInstance { get; private set; }
     private Window? _mainWindow;
 
     public App()
@@ -28,6 +29,7 @@ public partial class App : Application
                 UserRole.Administrator => new AdministratorWindow(),
                 _ => new DesignerWindow()
             };
+            MainWindowInstance = _mainWindow;
             _mainWindow.Activate();
         }
         else

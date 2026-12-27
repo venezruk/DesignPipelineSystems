@@ -23,10 +23,12 @@
     <Content Remove="Assets\BadgeLogo.scale-400.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="design_pipeline.db" />
     <None Remove="LoginWindow.xaml" />
     <None Remove="Pages\Admin\CimModelsPage.xaml" />
     <None Remove="Pages\Admin\ComponentsPage.xaml" />
     <None Remove="Pages\Admin\ConstraintsPage.xaml" />
+    <None Remove="Pages\Admin\DesignResultsPage.xaml" />
     <None Remove="Pages\Admin\RulesPage.xaml" />
     <None Remove="Pages\Admin\UsersPage.xaml" />
     <None Remove="Pages\Designer\CheckPipelinePage.xaml" />
@@ -68,9 +70,25 @@
     <PropertyGroup> above to opt out.
   -->
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Data\design_pipeline.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Admin\DesignResultsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\Admin\ConstraintsPage.xaml">

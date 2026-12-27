@@ -2,31 +2,33 @@
 <Page
     x:Class="DesignPipelineSystems.Pages.Admin.ConstraintsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:DesignPipelineSystems.Pages.Admin"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid Padding="24,16" RowSpacing="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+
         <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Технологические ограничения"/>
+
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-            <TextBox x:Name="NameBox" PlaceholderText="Название" Width="180"/>
+            <TextBox x:Name="NameBox" PlaceholderText="Название" Width="200"/>
             <TextBox x:Name="MinBox" PlaceholderText="Мин." Width="80"/>
             <TextBox x:Name="MaxBox" PlaceholderText="Макс." Width="80"/>
             <TextBox x:Name="UnitBox" PlaceholderText="Ед. изм." Width="100"/>
             <Button Content="Добавить" Click="Add_Click"/>
+            <Button Content="Изменить" Click="Update_Click"/>
+            <Button Content="Удалить" Click="Delete_Click"/>
         </StackPanel>
-        <ListView Grid.Row="2" x:Name="List">
+
+        <ListView Grid.Row="2" x:Name="List" SelectionChanged="List_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <TextBlock Text="{Binding Name}" Width="180"/>
+                        <TextBlock Text="{Binding Name}" Width="200"/>
                         <TextBlock Text="{Binding MinValue}" Width="80"/>
                         <TextBlock Text="{Binding MaxValue}" Width="80"/>
                         <TextBlock Text="{Binding Unit}"/>
@@ -34,5 +36,7 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText"/>
     </Grid>
 </Page>

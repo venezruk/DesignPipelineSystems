@@ -61,7 +61,7 @@ public sealed partial class AdministratorWindow : Window
                     NavFrame.Navigate(typeof(CimModelsPage), user);
                     break;
                 case "cim2":
-                    NavFrame.Navigate(typeof(CimModelsPage), user);
+                    NavFrame.Navigate(typeof(DesignResultsPage), user);
                     break;
                 case "components":
                     NavFrame.Navigate(typeof(ComponentsPage), user);

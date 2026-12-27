@@ -1,20 +1,66 @@
-<Page x:Class="DesignPipelineSystems.Pages.Designer.PipelineDesignPage"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid Padding="24,16" RowSpacing="12">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Проектирование трубопроводной системы"/>
-        <ListView Grid.Row="1" x:Name="ComponentsList">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Name}"/>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-        <Button Grid.Row="2" Content="Сформировать систему (заглушка)" Click="Design_Click"/>
-    </Grid>
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="DesignPipelineSystems.Pages.Designer.PipelineDesignPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="24,16">
+        <StackPanel Spacing="16">
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Техническое задание на проектирование"/>
+
+            <ComboBox x:Name="SystemCombo" Header="Трубопроводная система" PlaceholderText="Выберите систему" Width="400" HorizontalAlignment="Left"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <TextBox x:Name="EfMinBox" Header="Производительность не меньше, мл/ч" Width="240"/>
+                <TextBox x:Name="EsMaxBox" Header="Энергопотребление не выше, Вт·ч" Width="240"/>
+            </StackPanel>
+
+            <Button Content="Сформировать ТЗ" Click="CreateTask_Click"/>
+
+            <TextBlock x:Name="StatusText" Foreground="Green"/>
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Загрузка файла .dat"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Content="Выбрать .dat" Click="PickDat_Click"/>
+                <Button Content="Сформировать спецификацию" Click="BuildSpec_Click"/>
+                <Button Content="Экспорт в Excel" Click="ExportExcel_Click"/>
+            </StackPanel>
+
+            <TextBlock x:Name="DatInfoText"/>
+
+            <ListView x:Name="SpecList" Height="360">
+                <ListView.HeaderTemplate>
+                    <DataTemplate>
+                        <Grid ColumnSpacing="12" Padding="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="4*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Название элемента" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="Количество" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="2" Text="Характеристики" FontWeight="Bold"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.HeaderTemplate>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnSpacing="12" Padding="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="4*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Quantity}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding Characteristics}" TextWrapping="Wrap"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+        </StackPanel>
+    </ScrollViewer>
 </Page>
